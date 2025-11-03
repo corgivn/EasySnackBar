@@ -24,14 +24,14 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
-import android.support.annotation.IntDef;
-import android.support.annotation.IntRange;
-import android.support.annotation.NonNull;
-import android.support.annotation.RestrictTo;
-import android.support.design.widget.CoordinatorLayout;
-import android.support.design.widget.SwipeDismissBehavior;
-import android.support.v4.view.ViewCompat;
-import android.support.v4.view.WindowInsetsCompat;
+import androidx.annotation.IntDef;
+import androidx.annotation.IntRange;
+import androidx.annotation.NonNull;
+import androidx.annotation.RestrictTo;
+import com.google.android.material.behavior.SwipeDismissBehavior;
+import androidx.coordinatorlayout.widget.CoordinatorLayout;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import android.util.AttributeSet;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -48,7 +48,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
 import java.util.List;
 
-import static android.support.annotation.RestrictTo.Scope.LIBRARY_GROUP;
+import static androidx.annotation.RestrictTo.Scope.LIBRARY_GROUP;
 import static com.sun.easysnackbar.AnimationUtils.FAST_OUT_SLOW_IN_INTERPOLATOR;
 
 /**
@@ -273,7 +273,7 @@ public abstract class BaseTransientBar<B extends BaseTransientBar<B>> {
         // Make sure that we fit system windows and have a listener to apply any insets
         ViewCompat.setFitsSystemWindows(mView, true);
         ViewCompat.setOnApplyWindowInsetsListener(mView,
-                new android.support.v4.view.OnApplyWindowInsetsListener() {
+                new androidx.core.view.OnApplyWindowInsetsListener() {
                     @Override
                     public WindowInsetsCompat onApplyWindowInsets(View v,
                                                                   WindowInsetsCompat insets) {
@@ -556,7 +556,7 @@ public abstract class BaseTransientBar<B extends BaseTransientBar<B>> {
             animator.start();
         } else {
             final Animation anim = android.view.animation.AnimationUtils.loadAnimation(mView.getContext(),
-                    android.support.design.R.anim.design_snackbar_in);
+                    com.google.android.material.R.anim.design_snackbar_in);
             anim.setInterpolator(FAST_OUT_SLOW_IN_INTERPOLATOR);
             anim.setDuration(ANIMATION_DURATION);
             anim.setAnimationListener(new Animation.AnimationListener() {
@@ -611,7 +611,7 @@ public abstract class BaseTransientBar<B extends BaseTransientBar<B>> {
             animator.start();
         } else {
             final Animation anim = android.view.animation.AnimationUtils.loadAnimation(mView.getContext(),
-                    android.support.design.R.anim.design_snackbar_out);
+                    com.google.android.material.R.anim.design_snackbar_out);
             anim.setInterpolator(FAST_OUT_SLOW_IN_INTERPOLATOR);
             anim.setDuration(ANIMATION_DURATION);
             anim.setAnimationListener(new Animation.AnimationListener() {
@@ -673,7 +673,7 @@ public abstract class BaseTransientBar<B extends BaseTransientBar<B>> {
             animator.start();
         } else {
             final Animation anim = android.view.animation.AnimationUtils.loadAnimation(mView.getContext(),
-                    android.support.design.R.anim.design_snackbar_in);
+                    com.google.android.material.R.anim.design_snackbar_in);
             anim.setInterpolator(FAST_OUT_SLOW_IN_INTERPOLATOR);
             anim.setDuration(ANIMATION_DURATION);
             anim.setAnimationListener(new Animation.AnimationListener() {
@@ -727,7 +727,7 @@ public abstract class BaseTransientBar<B extends BaseTransientBar<B>> {
             animator.start();
         } else {
             final Animation anim = android.view.animation.AnimationUtils.loadAnimation(mView.getContext(),
-                    android.support.design.R.anim.design_snackbar_out);
+                    com.google.android.material.R.anim.design_snackbar_out);
             anim.setInterpolator(FAST_OUT_SLOW_IN_INTERPOLATOR);
             anim.setDuration(ANIMATION_DURATION);
             anim.setAnimationListener(new Animation.AnimationListener() {
@@ -819,10 +819,10 @@ public abstract class BaseTransientBar<B extends BaseTransientBar<B>> {
 
         SnackbarBaseLayout(Context context, AttributeSet attrs) {
             super(context, attrs);
-            TypedArray a = context.obtainStyledAttributes(attrs, android.support.design.R.styleable.SnackbarLayout);
-            if (a.hasValue(android.support.design.R.styleable.SnackbarLayout_elevation)) {
+            TypedArray a = context.obtainStyledAttributes(attrs, com.google.android.material.R.styleable.SnackbarLayout);
+            if (a.hasValue(com.google.android.material.R.styleable.SnackbarLayout_elevation)) {
                 ViewCompat.setElevation(this, a.getDimensionPixelSize(
-                        android.support.design.R.styleable.SnackbarLayout_elevation, 0));
+                        com.google.android.material.R.styleable.SnackbarLayout_elevation, 0));
             }
             a.recycle();
 
