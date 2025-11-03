@@ -556,7 +556,7 @@ public abstract class BaseTransientBar<B extends BaseTransientBar<B>> {
             animator.start();
         } else {
             final Animation anim = android.view.animation.AnimationUtils.loadAnimation(mView.getContext(),
-                    R.anim.design_snackbar_in);
+                    android.support.design.R.anim.design_snackbar_in);
             anim.setInterpolator(FAST_OUT_SLOW_IN_INTERPOLATOR);
             anim.setDuration(ANIMATION_DURATION);
             anim.setAnimationListener(new Animation.AnimationListener() {
@@ -819,10 +819,10 @@ public abstract class BaseTransientBar<B extends BaseTransientBar<B>> {
 
         SnackbarBaseLayout(Context context, AttributeSet attrs) {
             super(context, attrs);
-            TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.SnackbarLayout);
-            if (a.hasValue(R.styleable.SnackbarLayout_elevation)) {
+            TypedArray a = context.obtainStyledAttributes(attrs, android.support.design.R.styleable.SnackbarLayout);
+            if (a.hasValue(android.support.design.R.styleable.SnackbarLayout_elevation)) {
                 ViewCompat.setElevation(this, a.getDimensionPixelSize(
-                        R.styleable.SnackbarLayout_elevation, 0));
+                        android.support.design.R.styleable.SnackbarLayout_elevation, 0));
             }
             a.recycle();
 

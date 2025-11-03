@@ -31,18 +31,18 @@ public class SnackbarContentLayout extends LinearLayout implements
 
     public SnackbarContentLayout(Context context, AttributeSet attrs) {
         super(context, attrs);
-        TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.SnackbarLayout);
-        mMaxWidth = a.getDimensionPixelSize(R.styleable.SnackbarLayout_android_maxWidth, -1);
+        TypedArray a = context.obtainStyledAttributes(attrs, android.support.design.R.styleable.SnackbarLayout);
+        mMaxWidth = a.getDimensionPixelSize(android.support.design.R.styleable.SnackbarLayout_android_maxWidth, -1);
         mMaxInlineActionWidth = a.getDimensionPixelSize(
-                R.styleable.SnackbarLayout_maxActionInlineWidth, -1);
+                android.support.design.R.styleable.SnackbarLayout_maxActionInlineWidth, -1);
         a.recycle();
     }
 
     @Override
     protected void onFinishInflate() {
         super.onFinishInflate();
-        mMessageView = (TextView) findViewById(R.id.snackbar_text);
-        mActionView = (Button) findViewById(R.id.snackbar_action);
+        mMessageView = (TextView) findViewById(android.support.design.R.id.snackbar_text);
+        mActionView = (Button) findViewById(android.support.design.R.id.snackbar_action);
     }
 
     public TextView getMessageView() {
@@ -63,9 +63,9 @@ public class SnackbarContentLayout extends LinearLayout implements
         }
 
         final int multiLineVPadding = getResources().getDimensionPixelSize(
-                R.dimen.design_snackbar_padding_vertical_2lines);
+                android.support.design.R.dimen.design_snackbar_padding_vertical_2lines);
         final int singleLineVPadding = getResources().getDimensionPixelSize(
-                R.dimen.design_snackbar_padding_vertical);
+                android.support.design.R.dimen.design_snackbar_padding_vertical);
         final boolean isMultiLine = mMessageView.getLayout().getLineCount() > 1;
 
         boolean remeasure = false;
